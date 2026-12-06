@@ -1,0 +1,21 @@
+{
+  "pack_id": "it-eu-baseline",
+  "version": "0.1.0",
+  "status": "experimental",
+  "jurisdictions": ["IT", "EU"],
+  "last_reviewed": null,
+  "notice": "Discovery checklist only. Not a complete or legally reviewed ruleset.",
+  "references": [
+    {"id":"GDPR","title":"Regulation (EU) 2016/679","url":"https://eur-lex.europa.eu/eli/reg/2016/679/oj"},
+    {"id":"ITALY-PRIVACY-CODE","title":"Italian Privacy Code, Legislative Decree 196/2003","url":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196"},
+    {"id":"IT-COOKIE-GUIDANCE","title":"Italian Garante cookie guidance","url":"https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876"},
+    {"id":"DSA","title":"Digital Services Act","url":"https://eur-lex.europa.eu/eli/reg/2022/2065/oj"},
+    {"id":"EAA","title":"European Accessibility Act","url":"https://eur-lex.europa.eu/eli/dir/2019/882/oj"}
+  ],
+  "rules": [
+    {"id":"IT-EU-PRIVACY-NOTICE","topic":"privacy","trigger":"personal_data_processing","check":"manual_review","description":"Review the notice against actual processing and data flows.","reference_ids":["GDPR","ITALY-PRIVACY-CODE"]},
+    {"id":"IT-EU-COOKIES","topic":"cookies","trigger":"non_essential_storage_or_access","check":"browser_behavior_required","description":"Determine whether non-essential cookies or similar technologies are used and whether valid consent is obtained where required.","reference_ids":["IT-COOKIE-GUIDANCE"]},
+    {"id":"EU-DSA","topic":"platform_obligations","trigger":"intermediary_or_platform_service","check":"business_model_review","description":"Determine whether the service is in scope and which tier-specific obligations apply.","reference_ids":["DSA"]},
+    {"id":"EU-EAA","topic":"accessibility","trigger":"covered_product_or_service","check":"scope_and_accessibility_review","description":"Determine scope, exemptions and applicable accessibility requirements.","reference_ids":["EAA"]}
+  ]
+}
