@@ -1,10 +1,8 @@
 from collections import Counter
-from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
 from ..models import Finding
-
 
 DOCS = {
     "privacy": ["privacy", "privacy policy", "privacy-policy", "informativa privacy"],
