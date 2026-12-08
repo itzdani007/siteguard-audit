@@ -53,7 +53,7 @@ async def test_collects_metadata_without_storage_values():
     page.handlers["request"](FakeRequest("https://cdn.example.net/script.js"))
     page.handlers["request"](FakeRequest("https://example.test/app.js"))
 
-    evidence = await collect_browser_evidence(page, FakeContext(), observer)
+    evidence = asyncio.run(collect_browser_evidence(page, FakeContext(), observer))
 
     assert evidence.title == "Example"
     assert evidence.external_request_hosts == ["cdn.example.net"]
@@ -67,7 +67,7 @@ async def test_collects_metadata_without_storage_values():
 async def test_no_sensitive_storage_values_are_requested():
     page = FakePage()
     observer = attach_network_observer(page, page.url)
-    evidence = await collect_browser_evidence(page, FakeContext(), observer)
+    evidence = asyncio.run(collect_browser_evidence(page, FakeContext(), observer))
     assert evidence.local_storage_keys == ["consent-state"]
 
 
