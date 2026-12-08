@@ -1,4 +1,5 @@
 from bs4 import BeautifulSoup
+
 from ..models import Finding
 
 DOCS={"privacy":["privacy","privacy policy","privacy-policy","informativa privacy"],"cookies":["cookie","cookie policy","cookie-policy"],"contact":["contact","contatti"],"terms":["terms","terms and conditions","termini e condizioni","condizioni di vendita"]}
