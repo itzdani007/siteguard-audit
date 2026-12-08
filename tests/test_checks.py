@@ -3,17 +3,50 @@ from siteguard.checks.technical import inspect_page
 from siteguard.scoring import summarize
 
 
+def finding_ids(html):
+    return {finding.id for finding in inspect_content("https://example.com", html)}
+
+
 def test_basic_accessibility_signals():
-    findings = inspect_content(
-        "https://example.com",
-        '<html><body><img src="a"><form><input type="text"></form></body></html>',
+    ids = finding_ids(
+        '<html><body><img src="a"><form><input type="text"></form></body></html>'
     )
-    ids = {finding.id for finding in findings}
     assert {
         "A11Y-IMG-ALT-001",
         "A11Y-FORM-LABEL-001",
         "A11Y-LANG-001",
     } <= ids
+
+
+def test_decorative_image_with_empty_alt_is_not_flagged():
+    assert "A11Y-IMG-ALT-001" not in finding_ids(
+        '<html lang="en"><body><img src="decoration.svg" alt=""></body></html>'
+    )
+
+
+def test_named_controls_and_buttons_are_not_flagged():
+    ids = finding_ids(
+        '<html lang="en"><body><label for="email">Email</label>'
+        '<input id="email"><button aria-label="Close"></button>'
+        '<a href="/about">About</a></body></html>'
+    )
+    assert "A11Y-FORM-LABEL-001" not in ids
+    assert "A11Y-INTERACTIVE-NAME-001" not in ids
+
+
+def test_empty_button_and_link_are_flagged():
+    assert "A11Y-INTERACTIVE-NAME-001" in finding_ids(
+        '<html lang="en"><body><button></button><a href="/next"></a></body></html>'
+    )
+
+
+def test_heading_skips_and_duplicate_ids_are_detected():
+    ids = finding_ids(
+        '<html lang="en"><body><h1>Title</h1><h3>Section</h3>'
+        '<div id="same"></div><span id="same"></span></body></html>'
+    )
+    assert "A11Y-HEADING-ORDER-001" in ids
+    assert "A11Y-DUPLICATE-ID-001" in ids
 
 
 def test_security_headers_are_reported_with_correct_status():
