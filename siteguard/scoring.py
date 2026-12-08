@@ -1,4 +1,5 @@
 from collections import Counter
+
 from .models import Finding
 
 def summarize(findings: list[Finding]):
