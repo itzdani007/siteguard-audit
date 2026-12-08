@@ -29,7 +29,7 @@ def test_rejects_non_standard_port():
 
 
 def test_rejects_hostname_with_any_non_public_dns_answer(monkeypatch):
-    import siteguard.safety as safety
+    from siteguard import safety
 
     monkeypatch.setattr(
         safety.socket,
