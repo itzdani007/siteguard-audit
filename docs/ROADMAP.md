@@ -18,8 +18,12 @@
 - [ ] HTML/PDF reports
 
 ## Phase 2 — legal rules engine
-- [ ] Applicability questionnaire and versioned schema
-- [ ] Italy/EU packs reviewed against primary sources
+- [x] Experimental Italy/EU signal pack with source provenance and scope limitations
+- [x] Passive discovery for privacy, cookies, provider identity and e-commerce disclosures
+- [x] DSA and EAA applicability routed to human review, not automatic conclusions
+- [ ] Applicability questionnaire with service, business-size and processing context
+- [ ] Browser-based consent and checkout review
+- [ ] Qualified legal review of each rule, national implementation and effective date
 - [ ] US federal/state and UK packs
 - [ ] Rule provenance, effective dates and change log
 - [ ] Human review and false-positive feedback

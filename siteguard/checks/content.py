@@ -1,4 +1,5 @@
 from collections import Counter
+from itertools import pairwise
 
 from bs4 import BeautifulSoup
 
@@ -51,9 +52,10 @@ def _has_accessible_name(element, soup: BeautifulSoup) -> bool:
         return True
 
     labelledby = element.get("aria-labelledby", "").split()
-    if labelledby and all(soup.find(id=identifier) for identifier in labelledby):
-        if any(soup.find(id=identifier).get_text(" ", strip=True) for identifier in labelledby):
-            return True
+    if labelledby and all(soup.find(id=identifier) for identifier in labelledby) and any(
+        soup.find(id=identifier).get_text(" ", strip=True) for identifier in labelledby
+    ):
+        return True
 
     element_id = element.get("id")
     if element_id and soup.find("label", attrs={"for": element_id}):
@@ -125,9 +127,10 @@ def inspect_content(url: str, html: str, set_cookie=None):
     unlabeled_controls = []
     for control in soup.find_all(["input", "select", "textarea"]):
         input_type = control.get("type", "").lower()
-        if input_type in {"hidden", "submit", "button", "reset", "image"}:
-            if _has_accessible_name(control, soup):
-                continue
+        if input_type in {"hidden", "submit", "button", "reset", "image"} and _has_accessible_name(
+            control, soup
+        ):
+            continue
         if input_type == "hidden":
             continue
         if not _has_accessible_name(control, soup):
@@ -193,7 +196,7 @@ def inspect_content(url: str, html: str, set_cookie=None):
     ]
     skipped = [
         (previous, current)
-        for previous, current in zip(heading_levels, heading_levels[1:])
+        for previous, current in pairwise(heading_levels)
         if current > previous + 1
     ]
     if skipped:

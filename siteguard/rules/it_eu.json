@@ -1,21 +1,27 @@
 {
   "pack_id": "it-eu-baseline",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "experimental",
   "jurisdictions": ["IT", "EU"],
-  "last_reviewed": null,
-  "notice": "Discovery checklist only. Not a complete or legally reviewed ruleset.",
+  "last_reviewed": "2026-12-08",
+  "notice": "Experimental discovery checklist. Not legal advice, a conformity assessment or a complete statement of applicable law. Rules must be reviewed against current consolidated law and the facts of each service.",
   "references": [
-    {"id":"GDPR","title":"Regulation (EU) 2016/679","url":"https://eur-lex.europa.eu/eli/reg/2016/679/oj"},
-    {"id":"ITALY-PRIVACY-CODE","title":"Italian Privacy Code, Legislative Decree 196/2003","url":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196"},
-    {"id":"IT-COOKIE-GUIDANCE","title":"Italian Garante cookie guidance","url":"https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876"},
-    {"id":"DSA","title":"Digital Services Act","url":"https://eur-lex.europa.eu/eli/reg/2022/2065/oj"},
-    {"id":"EAA","title":"European Accessibility Act","url":"https://eur-lex.europa.eu/eli/dir/2019/882/oj"}
+    {"id": "GDPR", "title": "Regulation (EU) 2016/679, especially Articles 5–7, 12–14, 25, 30 and 32", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"},
+    {"id": "ITALY-PRIVACY-CODE", "title": "Italian Privacy Code, Legislative Decree 196/2003, as amended", "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196"},
+    {"id": "IT-COOKIE-GUIDANCE", "title": "Garante Privacy, Linee guida cookie e altri strumenti di tracciamento (10 June 2021)", "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876"},
+    {"id": "E_COMMERCE", "title": "Legislative Decree 70/2003, Article 7", "url": "https://www.normattiva.it/uri-res/N2Ls?urn%3Anir%3Astato%3Adecreto.legislativo%3A2003-04-09%3B70~art7-com1-letb="},
+    {"id": "CONSUMER-CODE", "title": "Italian Consumer Code, Legislative Decree 206/2005, Article 49 and related provisions", "url": "https://www.normattiva.it/atto/caricaDettaglioAtto?art.versione=1&atto.articolo.numero=49&atto.articolo.sottoArticolo=1&atto.codiceRedazionale=005G0232&atto.dataPubblicazioneGazzetta=2005-10-08&qId=&tabID="},
+    {"id": "CONSUMER-RIGHTS", "title": "Directive 2011/83/EU on consumer rights, Article 6", "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"},
+    {"id": "DSA", "title": "Regulation (EU) 2022/2065, Digital Services Act", "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"},
+    {"id": "EAA", "title": "Directive (EU) 2019/882, European Accessibility Act", "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj"},
+    {"id": "EAA-ITALY", "title": "Legislative Decree 82/2022, Italian implementation of Directive (EU) 2019/882", "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-05-27;82"}
   ],
   "rules": [
-    {"id":"IT-EU-PRIVACY-NOTICE","topic":"privacy","trigger":"personal_data_processing","check":"manual_review","description":"Review the notice against actual processing and data flows.","reference_ids":["GDPR","ITALY-PRIVACY-CODE"]},
-    {"id":"IT-EU-COOKIES","topic":"cookies","trigger":"non_essential_storage_or_access","check":"browser_behavior_required","description":"Determine whether non-essential cookies or similar technologies are used and whether valid consent is obtained where required.","reference_ids":["IT-COOKIE-GUIDANCE"]},
-    {"id":"EU-DSA","topic":"platform_obligations","trigger":"intermediary_or_platform_service","check":"business_model_review","description":"Determine whether the service is in scope and which tier-specific obligations apply.","reference_ids":["DSA"]},
-    {"id":"EU-EAA","topic":"accessibility","trigger":"covered_product_or_service","check":"scope_and_accessibility_review","description":"Determine scope, exemptions and applicable accessibility requirements.","reference_ids":["EAA"]}
+    {"id": "IT-EU-PRIVACY-NOTICE", "topic": "privacy", "jurisdictions": ["IT", "EU"], "business_types": ["personal", "business", "ecommerce", "platform", "nonprofit"], "trigger": "personal_data_processing", "check": "document_discovery_and_manual_review", "reference_ids": ["GDPR", "ITALY-PRIVACY-CODE"], "automated_signal": "Likely privacy notice link", "cannot_determine": ["whether personal data are processed", "accuracy of purposes, legal bases, retention, recipients and transfers", "whether notice is provided at collection"], "status": "experimental"},
+    {"id": "IT-EU-COOKIES", "topic": "cookies", "jurisdictions": ["IT", "EU"], "business_types": ["personal", "business", "ecommerce", "platform", "nonprofit"], "trigger": "storage_or_access_on_terminal_equipment", "check": "browser_behavior_required", "reference_ids": ["IT-COOKIE-GUIDANCE", "GDPR"], "automated_signal": "Cookie policy link or cookie-related text", "cannot_determine": ["which cookies or similar trackers execute", "whether consent is required for each technology", "whether prior blocking and valid consent or withdrawal work"], "status": "experimental"},
+    {"id": "IT-E-COMMERCE-PROVIDER", "topic": "provider_information", "jurisdictions": ["IT"], "business_types": ["business", "ecommerce"], "trigger": "information_society_service_provider_in_scope", "check": "visible_identity_contact_and_registration_signals", "reference_ids": ["E_COMMERCE"], "automated_signal": "Contact and VAT/REA/company-registration wording", "cannot_determine": ["actual legal identity and establishment", "whether all required information is accurate and permanently accessible", "whether specific sector rules apply"], "status": "experimental"},
+    {"id": "IT-E-COMMERCE-CONSUMER", "topic": "distance_sale_disclosures", "jurisdictions": ["IT", "EU"], "business_types": ["ecommerce"], "trigger": "trader_consumer_distance_contract", "check": "text_discovery_plus_checkout_manual_review", "reference_ids": ["CONSUMER-CODE", "CONSUMER-RIGHTS"], "automated_signal": "Terms, price, shipping and withdrawal wording", "cannot_determine": ["whether a consumer contract exists", "whether disclosures are given before the order", "total price and cost accuracy, delivery, payment, withdrawal and exceptions"], "status": "experimental"},
+    {"id": "EU-DSA", "topic": "intermediary_services", "jurisdictions": ["EU"], "business_types": ["platform"], "trigger": "intermediary_service_under_dsa", "check": "business_model_and_tier_review", "reference_ids": ["DSA"], "automated_signal": "None; user-selected business type only", "cannot_determine": ["whether service is an intermediary service", "provider category, size exemptions and tier-specific duties"], "status": "experimental"},
+    {"id": "EU-EAA", "topic": "accessibility_scope", "jurisdictions": ["EU"], "business_types": ["personal", "business", "ecommerce", "platform", "nonprofit"], "trigger": "product_or_service_listed_in_eaa", "check": "scope_and_exemption_review", "reference_ids": ["EAA", "EAA-ITALY"], "automated_signal": "None; business type only", "cannot_determine": ["whether service falls within EAA scope", "microenterprise/service exemption and national implementation details"], "status": "experimental"}
   ]
 }

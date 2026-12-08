@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 from uuid import uuid4
 
 from .checks.content import inspect_content
+from .checks.legal import inspect_legal_signals
 from .checks.technical import inspect_page
 from .crawler import crawl
 from .models import Finding, ScanReport, ScanRequest
@@ -40,14 +41,26 @@ async def run_scan(request: ScanRequest):
     crawl_result = await crawl(target, request.max_pages)
     findings = []
     results = []
+    legal_documents = []
 
     for page, html, headers, links in crawl_result.pages:
         results.append(page)
+        legal_documents.append((page.url, html))
         findings.extend(inspect_page(page.url, headers, html))
         cookies = headers.get("set-cookie", [])
         if isinstance(cookies, str):
             cookies = [cookies]
         findings.extend(inspect_content(page.url, html, cookies))
+
+    if legal_documents:
+        findings.extend(
+            inspect_legal_signals(
+                target,
+                legal_documents,
+                request.business_type,
+                request.countries,
+            )
+        )
 
     scan_status = "completed"
     blocked_reason = crawl_result.blocked_reason
