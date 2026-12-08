@@ -1,8 +1,10 @@
 import asyncio
 from pathlib import Path
+
 import typer
-from .models import ScanRequest
+
 from .engine import run_scan
+from .models import ScanRequest
 app=typer.Typer(help="Passive SiteGuard website audit.")
 @app.command()
 def scan(url: str=typer.Argument(...),country: list[str]=typer.Option(["IT","EU"],"--country"),business_type: str=typer.Option("business","--business-type"),max_pages: int=typer.Option(8,min=1,max=20),out: Path=typer.Option(Path("siteguard-report.json"),"--out")):
