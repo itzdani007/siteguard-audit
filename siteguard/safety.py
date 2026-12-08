@@ -1,4 +1,5 @@
-import ipaddress, socket
+import ipaddress
+import socket
 from urllib.parse import urlsplit, urlunsplit
 
 class UnsafeTarget(ValueError):
